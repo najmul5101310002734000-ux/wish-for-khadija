@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff0f5">
+<title>For Khadija 💝</title>
+<style>
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; min-height: 100vh; overflow-x: hidden;
+    font-family: Georgia, "Times New Roman", serif;
+    color: #71334f;
+    background:
+      radial-gradient(circle at 15% 15%, #fff 0 2px, transparent 3px),
+      radial-gradient(circle at 85% 30%, #fff 0 2px, transparent 3px),
+      linear-gradient(145deg, #fff3f7, #ffe0ec 55%, #fff0f5);
+    background-size: 90px 90px, 120px 120px, auto;
+  }
+  .intro { text-align:center; padding: 34px 18px 14px; }
+  .intro .tiny { letter-spacing: 4px; text-transform: uppercase; font: 11px Arial,sans-serif; color:#b66b8b; }
+  h1 { font-size: clamp(27px, 6vw, 44px); margin: 12px 0 8px; color:#a83e70; }
+  .subtitle { font: 14px Arial,sans-serif; color:#966079; }
+  .stage { display:flex; justify-content:center; align-items:center; padding: 24px 16px 10px; }
+  .envelope-wrap { width:min(330px, 88vw); height:220px; position:relative; cursor:pointer; perspective:900px; }
+  .envelope { height: min(155px, 47vw); }
+  .flap {
+    top: calc(220px - min(155px, 47vw) - 48px);
+    border-left: min(44vw, 165px) solid transparent;
+    border-right: min(44vw, 165px) solid transparent;
+    border-top: min(30vw, 112px) solid #dc6f9d;
+  }
+  .envelope:before {
+    border-width:0 0 min(47vw, 155px) min(44vw, 165px);
+  }
+  .envelope:after {
+    border-width:min(47vw, 155px) 0 0 min(44vw, 165px);
+  }
+  .envelope {
+    position:absolute; bottom:0; width:100%; height:155px; border-radius: 0 0 12px 12px;
+    background:linear-gradient(135deg,#f6a9c7,#e77eaa); box-shadow:0 18px 35px #a94c7430;
+  }
+  .envelope:before, .envelope:after {
+    content:""; position:absolute; bottom:0; width:0; height:0; border-style:solid; z-index:3;
+  }
+  .envelope:before { left:0; border-width:0 0 155px 165px; border-color:transparent transparent #f8c0d5 transparent; }
+  .envelope:after { right:0; border-width:155px 0 0 165px; border-color:transparent transparent transparent #ed9aba; }
+  .flap {
+    position:absolute; top:65px; left:0; width:0; height:0; z-index:4;
+    border-left:50% solid transparent; border-right:50% solid transparent;
+    border-top:112px solid #dc6f9d; transform-origin:top center;
+    transition: transform .9s ease, z-index .1s .4s;
+  }
+  .letter {
+    position:absolute; left:7%; bottom:12px; width:86%; height:150px; z-index:2;
+    border-radius:9px; background:#fffafc; box-shadow:0 4px 15px #9e476b22;
+    display:flex; flex-direction:column; justify-content:center; align-items:center;
+    text-align:center; padding:14px; transition: transform 1s ease;
+  }
+  .letter strong { font-size:21px; color:#b83d75; }
+  .letter span { margin-top:8px; font:12px Arial,sans-serif; color:#a76a83; }
+  .seal {
+    position:absolute; z-index:5; left:50%; top:137px; transform:translateX(-50%);
+    width:43px; height:43px; border-radius:50%; display:grid; place-items:center;
+    color:white; font-size:22px; background:#c64e80; box-shadow:0 3px 9px #7f315044;
+    transition:opacity .3s;
+  }
+  .envelope-wrap.open .flap { transform:rotateX(180deg); z-index:1; }
+  .envelope-wrap.open .letter { transform:translateY(-105px); }
+  .envelope-wrap.open .seal { opacity:0; }
+  .hint { text-align:center; font:13px Arial,sans-serif; color:#a15b7a; margin:4px 0 20px; }
+  .controls { display:flex; justify-content:center; gap:10px; flex-wrap:wrap; padding:0 14px 22px; }
+  button {
+    border:0; border-radius:30px; padding:12px 19px; font: bold 13px Arial,sans-serif;
+    color:white; background:#c64e80; box-shadow:0 5px 14px #b44b7730; cursor:pointer;
+  }
+  button.secondary { color:#a94370; background:#fff; }
+  button:active { transform:scale(.97); }
+  .wish { text-align:center; padding: 8px 14px 24px; }
+  .wish h2 { color:#a83e70; font-size:clamp(24px,5vw,36px); margin:8px 0; }
+  .wish p { font:14px/1.7 Arial,sans-serif; color:#98617a; max-width:500px; margin:8px auto; }
+  .stream-title { text-align:center; font:12px Arial,sans-serif; letter-spacing:3px; color:#b66b8b; margin:12px 0 12px; }
+  .stream-shell {
+    height: min(42vh, 320px); min-height:240px; overflow-y:auto; -webkit-overflow-scrolling:touch; touch-action:pan-y; margin:0 auto 28px; width:min(560px,92vw);
+    border:1px solid #f3bfd2; border-radius:18px; background:#ffffff9c;
+    box-shadow:0 12px 35px #a94c7414; scrollbar-color:#e18bad #fff0f5;
+    overscroll-behavior:contain;
+  }
+  .stream { padding:10px 15px; }
+  .stream-line {
+    text-align:center; padding:14px 5px; margin:6px 0; border-bottom:1px dashed #f1c5d6;
+    color:#b04476; font-size:clamp(19px,4.8vw,25px); font-weight:bold;
+    animation: appear .7s both;
+  }
+  .stream-line small { display:block; margin-top:7px; font:11px Arial,sans-serif; letter-spacing:2px; color:#c17b98; }
+  @keyframes appear { from { opacity:0; transform:translateY(12px); } to {opacity:1; transform:translateY(0);} }
+  .footer { text-align:center; padding:0 15px 35px; font:12px Arial,sans-serif; color:#a96d86; }
+  .cute-bunny { display:block; width:max-content; margin:8px auto 2px; font-size:34px; animation:bunny-bob 1.8s ease-in-out infinite; }
+  @keyframes bunny-bob { 0%,100% { transform:translateY(0) rotate(-5deg); } 50% { transform:translateY(-8px) rotate(5deg); } }
+  .heart { display:inline-block; animation:pulse 1.3s infinite; }
+  @keyframes pulse { 50% { transform:scale(1.25); } }
+  @media (max-width: 380px) {
+    .envelope-wrap { width:88vw; height:205px; }
+    .envelope { height:130px; }
+    .envelope:before { border-width:0 0 130px 44vw; }
+    .envelope:after { border-width:130px 0 0 44vw; }
+    .flap { top:75px; border-left:44vw solid transparent; border-right:44vw solid transparent; border-top:95px solid #dc6f9d; }
+    .letter { height:142px; bottom:8px; }
+    .envelope-wrap.open .letter { transform:translateY(-82px); }
+    .seal { top:125px; }
+    .stream-line { padding:12px 3px; }
+  }
+  @media (prefers-reduced-motion: reduce) { *,*:before,*:after { animation:none!important; transition:none!important; scroll-behavior:auto!important; } }
+</style>
+</head>
+<body>
+  <header class="intro">
+    <div class="tiny">A little birthday surprise</div>
+    <h1>To Someone Special 🌷</h1>
+    <div class="subtitle">A wish wrapped with love and a little sparkle</div>
+  </header>
+
+  <section class="stage">
+    <div class="envelope-wrap" id="envelope" role="button" tabindex="0" aria-label="Open the birthday envelope">
+      <div class="letter">
+        <strong>HAPPY BARTH DAY<br>KHADIJA 💝</strong>
+        <span>A little note, just for you</span>
+      </div>
+      <div class="envelope"></div>
+      <div class="flap"></div>
+      <div class="seal">♥</div>
+    </div>
+  </section>
+  <div class="hint">Tap the envelope to open your surprise ✨</div>
+  <div class="controls">
+    <button id="openBtn">Open the letter 💌</button>
+    <button class="secondary" id="closeBtn">Close envelope</button>
+  </div>
+
+  <section class="wish">
+    <span class="cute-bunny" aria-label="Cute animated bunny">🐰💗</span>
+    <h2>Happy Birthday, Khadija! <span class="heart">💝</span></h2>
+    <p>May your day be filled with smiles, sweet moments, beautiful memories, and all the happiness your heart can hold. Keep shining! ✨</p>
+  </section>
+
+  <div class="stream-title">A BIRTHDAY WISH THAT KEEPS GOING ♡</div>
+  <section class="stream-shell" id="streamShell" aria-label="Endless repeating birthday wishes">
+    <div class="stream" id="stream"></div>
+  </section>
+  <div class="controls">
+    <button id="autoBtn">Start auto-scroll ▶</button>
+    <button class="secondary" id="pauseBtn">Pause ⏸</button>
+    <button class="secondary" id="moreBtn">Add more wishes +</button>
+  </div>
+  <div class="footer"><span class="cute-bunny" aria-label="Cute animated bunny">🐻💞</span>Scroll by hand whenever you like. The birthday wishes keep repeating forever. <span class="heart">💗</span></div>
+
+<script>
+  const envelope = document.getElementById('envelope');
+  function toggleEnvelope(){ envelope.classList.toggle('open'); }
+  envelope.addEventListener('click', toggleEnvelope);
+  envelope.addEventListener('keydown', e => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); toggleEnvelope(); }});
+  document.getElementById('openBtn').onclick = () => envelope.classList.add('open');
+  document.getElementById('closeBtn').onclick = () => envelope.classList.remove('open');
+
+  const stream = document.getElementById('stream');
+  const shell = document.getElementById('streamShell');
+  const wishes = [
+    'Khadija ily 💝🫠',
+    'HAPPY BARTH DAY KHADIJA 💝',
+    'May your every day sparkle ✨',
+    'Keep smiling, keep shining 🌷',
+    'Wishing you endless happiness 💗',
+    'May beautiful things find you 🦋',
+    'A day as lovely as your dreams 🎂'
+  ];
+  function addBatch(count=18){
+    for(let i=0;i<count;i++){
+      const line=document.createElement('div');
+      line.className='stream-line';
+      line.textContent = wishes[(stream.children.length) % wishes.length];
+      stream.appendChild(line);
+    }
+  }
+  addBatch(36);
+
+  // Add another batch before the user reaches the end, so manual scrolling never runs out.
+  shell.addEventListener('scroll', () => {
+    if(shell.scrollTop + shell.clientHeight >= shell.scrollHeight - 100) addBatch(24);
+  });
+  document.getElementById('moreBtn').onclick=()=>addBatch(24);
+
+  let auto=false, frame=null, last=0;
+  function animate(t){
+    if(!auto) return;
+    if(!last) last=t;
+    const dt=Math.min(t-last,40); last=t;
+    shell.scrollTop += dt * 0.025;
+    if(shell.scrollTop + shell.clientHeight >= shell.scrollHeight - 120) addBatch(24);
+    frame=requestAnimationFrame(animate);
+  }
+  document.getElementById('autoBtn').onclick=()=>{
+    if(auto) return;
+    auto=true; last=0; frame=requestAnimationFrame(animate);
+  };
+  document.getElementById('pauseBtn').onclick=()=>{
+    auto=false; if(frame) cancelAnimationFrame(frame); frame=null; last=0;
+  };
+</script>
+</body>
+</html>
